@@ -18,24 +18,9 @@ Facebook and X may retain an earlier preview. For Facebook, enter the page URL i
 
 ## Image provenance
 
-- Asset: `assets/social/allyworld-share-v1.png`
-- Dimensions: 1734 × 907 pixels
-- Generated with the built-in imagegen tool for this project. Illustrations are abstract brand artwork, not app screenshots.
+- Asset: `assets/social/allyworld-share-v2.png`, 1200 × 630 pixels
+- Drawn by `scripts/brand_art.py`: the AllyWorld logo on its yellow (`#fdd903`) with "Make time for what you love." and "Everyday tools. Music. Games." in Arial Rounded MT Bold, ink `#0a0a3a`.
+- It replaced `allyworld-share-v1.png`, the earlier card with the "a." mark (January 1, 2027).
 - Use a new versioned filename when replacing the artwork so image caches can distinguish the revision.
-
-Final generation prompt:
-
-```text
-Use case: ads-marketing
-Asset type: Landscape social-sharing preview card for AllyWorld, a polished independent app studio homepage. Aim for a 1200x630 canvas, roughly 1.91:1 landscape.
-Scene/backdrop: Clean white to very light cool gray background with generous negative space.
-Primary request: A refined branded card with crisp editorial typography on the left and a tasteful compact arrangement of abstract app-inspired illustrations on the right.
-Composition: Keep all important content comfortably inside a generous 8% safe margin. On the left, show a small dark rounded-square brand mark containing a white lowercase "a." beside the large brand name "AllyWorld". Below that place the larger headline over two or three balanced lines, followed by the supporting line. On the right, arrange a stylized clock, a short piano keyboard, a metronome, and a game controller with subtle dimensionality and soft grounded shadows. These are abstract illustrations, not screenshots or app cards. Let the typography dominate; the illustrations should feel calm, simple, and carefully spaced.
-Color palette: dark ink #161b25, vivid blue #315bea, white and light cool gray. Use blue as a confident accent on parts of the illustrations.
-Text (verbatim, and no other text): "a." in the small brand mark; "AllyWorld"; "Make time for what you love."; "Everyday tools. Music. Games."
-Typography: Clean contemporary sans serif. Strong dark headline, excellent small-thumbnail legibility, intentional line breaks, accurate spelling.
-Mood: Elegant, spacious, friendly, premium craft. Sharp geometric forms with subtle dimensionality.
-Constraints: No emojis, no em dashes, no watermarks, no invented app badges, no store badges, no extra captions or lettering. Avoid busy collage, heavy gradients, visual clutter, fake screenshots, and crowded edges. Render one finished image.
-```
 
 Metadata references: [Open Graph protocol](https://ogp.me/), [Meta sharing documentation](https://developers.facebook.com/docs/sharing/webmasters/).

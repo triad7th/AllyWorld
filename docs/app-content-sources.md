@@ -4,8 +4,8 @@ Verified September 20, 2026.
 
 - Six released iOS apps: Apple Lookup API records in `app-store-sources.json`, containing App Store URLs and the original screenshot URLs. Downloaded screenshots use the same Apple image source at a larger requested size. No screenshots were generated or retouched. App icons and screenshot files are under `assets/apps/`. Store copy is reference material; page text is edited for the hub.
 - AllyScore/AllyScores: sibling AllyScore repository README and AGENTS product descriptions; app-shell Google Drive configuration and token service, persistence implementation, and reader/editor public icons. Both are labeled in development. Screenshots were recaptured October 11, 2026 from the live editor and reader (Modern Studio) in headless Chrome. They show a public-domain melody, *Ode to Joy* by Ludwig van Beethoven, entered in browser storage. The reader capture renders that exported file through the public share route (`/s/:fileId`), answering the Drive download locally. The public library was not used because its books carry a real church's branding. Icons are the shared Modern Studio mark from the apps' `public/icon-512.png`.
-- AllyStation: sibling repository AGENTS and game README. App icon from `game/icon.png`. Active development, no public download linked.
-- AlexFighters: sibling repository README, `framework/core/save_manager.gd`, and `game/assets/icon/app_icon_1024.png`. The public web demo is linked; the full game is labeled in development.
+- AllyStation: sibling repository AGENTS and game README. App icon from `game/icon.png` (see January 1, 2027). Active development, no public download linked.
+- AlexFighters: sibling repository README, `framework/core/save_manager.gd`, and `game/assets/icon/app_icon_1024.png` (see January 1, 2027). The public web demo is linked; the full game is labeled in development.
 - AllyFast editions: existing AllyWorld privacy/support pages and sibling allyfast repository CLAUDE, app-group persistence, plans, and view code. Lite copy avoids claiming parity with the paid edition.
 - AllyMetronome editions: sibling README, edition controls, and existing AllyWorld Lite support/privacy pages.
 - AllyClock privacy: existing sibling `apps/web/public/privacy.html`.
@@ -36,3 +36,10 @@ Production was last deployed September 22, 2026 (Netlify deploy `6ab1dadbc7ef3bb
 - AllyScore/AllyScores: deployed through November 11, 2026 (`1890dfba`). The new public-facing features are ottava lines (#456), glissando lines (#457), book duplication (#462), newest-first reader ordering (#463), the bundled Korean text font (#472), and iPad reader gestures (#469).
 - AllyStation: Acts II and III (#129, #136) complete the Brother and Sister rescues in TestFlight builds. There is still no public download.
 - AllyFast, AllyFastLite, AllyMetronome, AllyMetronomeLite, and AllyClock: Apple lookup versions, screenshots, and descriptions are unchanged. Their repositories have no product changes.
+
+## January 1, 2027 brand refresh
+
+- AllyWorld: the logo both games now open with (AlexFighters `3020894`, #273; AllyStation `89ab9e1`, #172). `scripts/brand_art.py` puts AllyStation's twelve logo pieces back together, unretouched, as the site logo, favicon, iPhone home-screen icon and social card.
+- AlexFighters: the KAPOW glove icon (`f314edb`), 512px JPEG. The public itch.io demo may still show the earlier icon.
+- AllyStation: the new app icon (`fdda126`), 800px JPEG.
+- App text is unchanged. The games' new menus, garage and hello are not publicly released and are not described.
