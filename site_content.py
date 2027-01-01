@@ -6,7 +6,7 @@ SUPPORT_EMAIL = 'allyworldchannel@gmail.com'
 SITE_URL = 'https://allyworld.netlify.app/'
 UMAMI_WEBSITE_ID = '09974c1b-f7d4-43a1-9404-d50a40210e16'
 UMAMI_DOMAINS = 'allyworld.netlify.app,triad7th.github.io'
-SHARE_IMAGE = 'assets/social/allyworld-share-v1.png'
+SHARE_IMAGE = 'assets/social/allyworld-share-v2.png'
 SHARE_IMAGE_ALT = 'AllyWorld. Make time for what you love. Everyday tools, music, and games.'
 STORE = json.loads((Path(__file__).parent / 'docs/app-store-sources.json').read_text())
 
@@ -28,7 +28,8 @@ for app in APPS:
         row = STORE[slug]
         app.update(store=row['trackViewUrl'].split('?')[0], icon=row['icon'], screens=[row[key] for key in ['screen-1','screen-2'] if key in row])
     else:
-        app['icon'] = f'assets/apps/{slug}/icon.png'
+        icons = [f'assets/apps/{slug}/icon.{ext}' for ext in ['png','jpg']]
+        app['icon'] = next(i for i in icons if (Path(__file__).parent / i).exists())
         shots = [f'assets/apps/{slug}/screen-1.{ext}' for ext in ['png','jpg']]
         app['screens'] = [s for s in shots if (Path(__file__).parent / s).exists()][:1]
 BY_SLUG = {app['slug']: app for app in APPS}

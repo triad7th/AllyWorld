@@ -22,6 +22,9 @@ def image(route, source, alt='', cls='', eager=False):
 def icon(route, app, cls='app-icon'):
     return image(route, app['icon'], '', cls)
 
+def logo(route):
+    return f'<img src="{href(route,"assets/brand/allyworld-logo.png")}" alt="" width="480" height="130">'
+
 def action(route, app):
     links=[]
     if app.get('store'): links.append(f'<a class="button primary" href="{esc(app["store"])}">Get on the App Store <span aria-hidden="true">↗</span></a>')
@@ -44,17 +47,17 @@ def shell(route,title,description,body,active='apps'):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(page_title)}</title><meta name="description" content="{esc(description)}">
-<meta name="theme-color" content="#ffffff"><link rel="canonical" href="{esc(page_url)}">
+<meta name="theme-color" content="#fdd903"><link rel="canonical" href="{esc(page_url)}">
 <meta property="og:title" content="{esc(page_title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:site_name" content="AllyWorld"><meta property="og:locale" content="en_US"><meta property="og:url" content="{esc(page_url)}">
 <meta property="og:image" content="{esc(share_url)}"><meta property="og:image:secure_url" content="{esc(share_url)}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="{share_width}"><meta property="og:image:height" content="{share_height}"><meta property="og:image:alt" content="{esc(SHARE_IMAGE_ALT)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(page_title)}"><meta name="twitter:description" content="{esc(description)}"><meta name="twitter:image" content="{esc(share_url)}"><meta name="twitter:image:alt" content="{esc(SHARE_IMAGE_ALT)}">
-<link rel="icon" href="{href(route,'assets/favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="{href(route,'assets/site.css')}">
+<link rel="icon" href="{href(route,'assets/brand/favicon.png')}" type="image/png"><link rel="apple-touch-icon" href="{href(route,'assets/brand/apple-touch-icon.png')}"><link rel="stylesheet" href="{href(route,'assets/site.css')}">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="{esc(UMAMI_WEBSITE_ID)}" data-domains="{esc(UMAMI_DOMAINS)}"></script>
 </head><body><a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><div class="container header-inner"><a class="wordmark" href="{home}" aria-label="AllyWorld home"><span class="brand-mark" aria-hidden="true">a.</span>AllyWorld</a>
+<header class="site-header"><div class="container header-inner"><a class="wordmark" href="{home}" aria-label="AllyWorld home">{logo(route)}</a>
 <nav aria-label="Main navigation">{nav('Our apps',home+'#apps','apps')}{nav('Support',href(route,'support'),'support')}{nav('About',home+'#about','about')}</nav><a class="header-contact" href="mailto:{SUPPORT_EMAIL}">Say hello <span aria-hidden="true">↗</span></a></div></header>
 <main id="main">{body}</main>
-<footer class="site-footer"><div class="container"><div class="footer-top"><a class="wordmark" href="{home}"><span class="brand-mark" aria-hidden="true">a.</span>AllyWorld</a><p>A little world of apps.<br>Made to be part of yours.</p><div class="footer-links"><a href="{home}#apps">Our apps</a><a href="{href(route,'support')}">Support</a><a href="{href(route,'privacy')}">Privacy</a><a href="mailto:{SUPPORT_EMAIL}">Contact</a></div></div><div class="footer-bottom"><span>© 2026 AllyWorld</span><span>Built with curiosity. Made for you.</span></div></div></footer>
+<footer class="site-footer"><div class="container"><div class="footer-top"><a class="wordmark" href="{home}" aria-label="AllyWorld home">{logo(route)}</a><p>A little world of apps.<br>Made to be part of yours.</p><div class="footer-links"><a href="{home}#apps">Our apps</a><a href="{href(route,'support')}">Support</a><a href="{href(route,'privacy')}">Privacy</a><a href="mailto:{SUPPORT_EMAIL}">Contact</a></div></div><div class="footer-bottom"><span>© 2026–2027 AllyWorld</span><span>Built with curiosity. Made for you.</span></div></div></footer>
 </body></html>'''
 
 def card(route,app):
