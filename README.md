@@ -9,10 +9,13 @@ Edit `site_content.py` for app information, `scripts/build.py` for shared page t
 ```bash
 python3 scripts/build.py
 python3 scripts/check_site.py
+node scripts/check_layout.mjs
 python3 -m http.server 4873 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:4873/`. No third-party dependencies are needed.
+Open `http://127.0.0.1:4873/`. No third-party dependencies are needed; the layout check uses Google Chrome and Node.
+
+To see it on the owner's iPhone, run `scripts/phone_preview.sh`. It runs every check and puts the site on a private Tailscale page. How work moves from a request to `main` is in [AGENTS.md](AGENTS.md).
 
 The build generates root-level HTML for GitHub Pages and copies only public HTML and assets to `dist/` for a Sites preview. Relative URLs work both at the domain root and under `/AllyWorld/`. Existing support and privacy routes remain available.
 
@@ -24,7 +27,7 @@ Before publishing a content update, verify store destinations and make sure each
 
 ## Social link previews
 
-The primary sharing address is [allyworld.netlify.app](https://allyworld.netlify.app/). Every page includes its own title and description, an absolute canonical URL, and Open Graph and X large-image card metadata. The shared AllyWorld artwork is `assets/social/allyworld-share-v1.png`. The build reads the image dimensions directly, and the site checker verifies the metadata and packaged image.
+The primary sharing address is [allyworld.netlify.app](https://allyworld.netlify.app/). Every page includes its own title and description, an absolute canonical URL, and Open Graph and X large-image card metadata. The shared AllyWorld artwork is `assets/social/allyworld-share-v2.png`. The build reads the image dimensions directly, and the site checker verifies the metadata and packaged image.
 
 See [social preview details](docs/social-preview.md) for the image source, regeneration brief, deployment command, and refreshing cached previews.
 
