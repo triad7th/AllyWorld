@@ -6,7 +6,7 @@ description: Create a GitHub issue for a new AllyWorld feature, fix, or chore an
 # Create Issue
 
 Create the GitHub issue that becomes the unit of work for the ticket flow
-(`/implement` → `/create-pr` → `/approve-pr`).
+(`/implement`, which opens and merges the pull request itself).
 
 ## Constants
 
@@ -24,15 +24,16 @@ If an `item-edit` call fails, the IDs may have changed — re-derive them with
 
 ## Steps
 
-1. **Compose the issue.** Title: short, imperative. Body scales with size:
+1. **Compose the issue.** Title: short, imperative. Quote the request in the
+   owner's own words. Body scales with size:
    - Small feature/fix: the body IS the spec — a Goal line plus concrete
      acceptance criteria (checkboxes).
    - Large feature: link the approved design/plan docs in
      `docs/superpowers/specs/` and `docs/superpowers/plans/`; the body holds
      the one-paragraph summary and the doc links.
 2. **Prepare the final issue** (title + body + label + proposed Priority/Size).
-   If the user has already asked to create it, proceed under that authorization.
-   Otherwise present the complete draft for approval before publishing.
+   Create it without a round trip when the owner already asked for the work;
+   confirm the draft first only when the scope is unclear.
    Use an existing label such as `enhancement`, `bug`, or `documentation`.
 3. **Create and board it:**
 
@@ -45,8 +46,8 @@ If an `item-edit` call fails, the IDs may have changed — re-derive them with
 
    Set Priority and Size the same way with their field/option IDs.
 
-4. **Report** the issue number and URL. The number is the handle for
-   `/implement <N>` and every `[#N]` commit after it.
+4. **Report** the issue number and URL. When the owner asked for the work, not
+   only for the ticket, go straight on to `/implement <N>`.
 
 ## Attaching images
 

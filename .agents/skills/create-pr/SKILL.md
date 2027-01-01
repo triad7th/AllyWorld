@@ -1,11 +1,11 @@
 ---
 name: create-pr
-description: Push the current AllyWorld feature branch and open its pull request (Status In review). Run after locally reviewing /implement's work.
+description: Push the current AllyWorld feature branch and open its pull request (Status In review). /implement runs it without asking, then /approve-pr.
 ---
 
 # Create PR
 
-Publish the reviewed feature branch as a pull request tied to its issue.
+Publish the verified feature branch as a pull request tied to its issue.
 
 ## Constants
 
@@ -21,7 +21,7 @@ Publish the reviewed feature branch as a pull request tied to its issue.
 1. **Preflight.** Current branch must match `<type>/<N>-*` (extract `N`);
    worktree clean (uncommitted work → run `/commit` first or stop and ask).
    Confirm the verification gate from `/implement` is still valid; if
-   commits were added since, re-run the focused tests for what changed.
+   commits were added since, run the checks in `AGENTS.md` again.
 2. **Push.** `git push -u origin <branch>`.
 3. **Open the PR.** Write the exact Markdown body to a temporary file. Lead
    with the problem and resulting behavior, then the verification evidence.
@@ -35,6 +35,6 @@ Publish the reviewed feature branch as a pull request tied to its issue.
 
 4. **Board: In review.** Look up the item id, then `gh project item-edit`
    with option id `df73e18b`.
-5. **Report** the PR URL. The user reviews the PR; review fixes are more
-   `[#N]` commits on this branch pushed with `/commit-and-push` (the PR
-   updates automatically). `/approve-pr <N>` finishes the ticket.
+5. **Go on to `/approve-pr`** without waiting, unless `AGENTS.md` (Workflow) says
+   to stop or the owner asked only for a pull request. Then report the PR URL;
+   fixes are more `[#N]` commits pushed with `/commit-and-push`.

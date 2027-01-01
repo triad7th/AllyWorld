@@ -18,7 +18,9 @@ port, recording the process/session so only that server is stopped later:
 python3 -m http.server <free-port> --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:<free-port>/` through the available browser tools.
+Open `http://127.0.0.1:<free-port>/` through the available browser tools, at
+390px wide first. `node scripts/check_layout.mjs <folder>` checks every page at
+phone and desktop widths and saves pictures.
 Check `/customer-support/` and `/privacy-policy/` when relevant. Do not take
 over an existing server or disturb the user's live browser session.
 

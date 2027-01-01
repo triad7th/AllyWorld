@@ -53,8 +53,8 @@ deltas; visual interpretation explains them.
    a code-level cause (baseline math, font family/weight, rasterization
    mode, a hit box that moved or vanished). Where regression coverage is
    warranted and tooling exists, assert DOM geometry or behavior directly.
-   AllyWorld currently has no test suite; report measured evidence and any
-   missing automated coverage without inventing test commands.
+   `scripts/check_layout.mjs` checks layout on every page; add a lasting rule
+   there when one is worth keeping.
 
 ## Traps
 
