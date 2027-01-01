@@ -1,12 +1,13 @@
 ---
 name: approve-pr
-description: Merge an approved AllyWorld pull request - rebase-merge into main, delete the branch, close out the board (Status Done). Usage - /approve-pr PR_NUMBER | /approve-pr issue ISSUE_NUMBER | /approve-pr (resolve from context).
+description: Merge a verified AllyWorld pull request, without a separate review - rebase-merge into main, delete the branch, close out the board (Status Done). Usage - /approve-pr PR_NUMBER | /approve-pr issue ISSUE_NUMBER | /approve-pr (resolve from context).
 ---
 
 # Approve PR
 
-The user has reviewed the PR and this command is their approval: merge it,
-clean up, and close the ticket.
+The owner's request for the work is the approval (AGENTS.md, Workflow): check the
+pull request, merge it, clean up, and close the ticket. Only merge a pull request
+made for the owner's own request; one from anybody else needs their word.
 
 ## Constants
 
@@ -45,8 +46,11 @@ clean up, and close the ticket.
    `.claude/skills` is canonical; `.agents/skills` contains real,
    byte-identical copies. Resolve drift within the authorized changes before
    merging; preserve unrelated edits and report any remaining mismatch.
+   `diff -q AGENTS.md CLAUDE.md` must be clean too.
 
-3. **Mergeability.** `gh pr view <PR#> --json mergeable,mergeStateStatus`.
+3. **Ready to merge.** The checks in `AGENTS.md` passed on the PR's last commit,
+   its diff holds only what was asked for, and none of the reasons to stop in
+   `AGENTS.md` applies. Then `gh pr view <PR#> --json mergeable,mergeStateStatus`.
    Resolve conflicts within the approved scope, re-run relevant verification,
    and update only the feature branch. A rewritten feature branch uses
    `git push --force-with-lease`; never force-push `main`. Ask only when a
